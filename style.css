@@ -1,0 +1,608 @@
+/* ==========================================================================
+   Tic-Tac-Toe Modern Web Application Stylesheet
+   Author: Senior SDE Frontend Architecture
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. CSS Custom Properties (Theme Design Tokens)
+   -------------------------------------------------------------------------- */
+:root {
+  /* Color Palette - Dark Modern Slate */
+  --bg-primary: #0f172a;       /* Slate 900 */
+  --bg-secondary: #1e293b;     /* Slate 800 */
+  --bg-tertiary: #334155;      /* Slate 700 */
+  --bg-hover: #475569;         /* Slate 600 */
+  
+  /* Text Colors */
+  --text-primary: #f8fafc;     /* Slate 50 */
+  --text-secondary: #94a3b8;   /* Slate 400 */
+  --text-muted: #64748b;       /* Slate 500 */
+
+  /* Player Colors */
+  --color-x: #38bdf8;          /* Vibrant Sky Cyan */
+  --color-x-glow: rgba(56, 189, 248, 0.25);
+  --color-o: #fb7185;          /* Vibrant Rose Coral */
+  --color-o-glow: rgba(251, 113, 133, 0.25);
+
+  /* Status & State Colors */
+  --color-win: #fbbf24;        /* Amber Gold */
+  --color-win-glow: rgba(251, 191, 36, 0.35);
+  --color-draw: #a855f7;       /* Purple Accent */
+  --color-draw-glow: rgba(168, 85, 247, 0.25);
+
+  /* Primary Accent & Controls */
+  --color-primary: #6366f1;    /* Indigo 500 */
+  --color-primary-hover: #4f46e5;
+  --color-danger: #ef4444;     /* Red 500 */
+  --color-danger-hover: #dc2626;
+
+  /* Typography */
+  --font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  /* Layout & Geometry */
+  --border-radius-sm: 8px;
+  --border-radius-md: 12px;
+  --border-radius-lg: 16px;
+  --border-radius-full: 9999px;
+  --max-width: 480px;
+
+  /* Elevation Shadows */
+  --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.2);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.3);
+  --shadow-lg: 0 10px 25px -5px rgba(0, 0, 0, 0.4), 0 8px 10px -6px rgba(0, 0, 0, 0.3);
+
+  /* Transitions */
+  --transition-fast: 0.15s ease;
+  --transition-normal: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* --------------------------------------------------------------------------
+   2. Reset & Base Styles
+   -------------------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  color-scheme: dark;
+}
+
+body {
+  font-family: var(--font-family);
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 1.5rem 1rem;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* --------------------------------------------------------------------------
+   3. Application Wrapper & Layout
+   -------------------------------------------------------------------------- */
+.app-wrapper {
+  width: 100%;
+  max-width: var(--max-width);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+/* Header Section */
+.app-header {
+  text-align: center;
+}
+
+.app-title {
+  font-size: 2.25rem;
+  font-weight: var(--font-weight-bold);
+  letter-spacing: -0.025em;
+  background: linear-gradient(135deg, #f8fafc 30%, #94a3b8 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.app-subtitle {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  font-weight: var(--font-weight-medium);
+  margin-top: 0.25rem;
+}
+
+/* Main Container Card */
+.game-container {
+  width: 100%;
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--bg-tertiary);
+  border-radius: var(--border-radius-lg);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+/* --------------------------------------------------------------------------
+   4. Game Mode Selector
+   -------------------------------------------------------------------------- */
+.mode-section {
+  width: 100%;
+}
+
+.mode-toggle {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background-color: var(--bg-primary);
+  padding: 0.35rem;
+  border-radius: var(--border-radius-md);
+  gap: 0.35rem;
+  border: 1px solid var(--bg-tertiary);
+}
+
+.mode-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  background: transparent;
+  border: none;
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: 0.875rem;
+  font-weight: var(--font-weight-medium);
+  padding: 0.6rem 0.75rem;
+  border-radius: var(--border-radius-sm);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.mode-btn:hover:not(.active) {
+  color: var(--text-primary);
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+.mode-btn.active {
+  background-color: var(--color-primary);
+  color: #ffffff;
+  font-weight: var(--font-weight-semibold);
+  box-shadow: var(--shadow-sm);
+}
+
+.mode-btn:focus-visible {
+  outline: 2px solid var(--color-x);
+  outline-offset: 2px;
+}
+
+.mode-icon {
+  font-size: 1rem;
+}
+
+/* --------------------------------------------------------------------------
+   5. Scoreboard
+   -------------------------------------------------------------------------- */
+.scoreboard-section {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 0.75rem;
+}
+
+.score-card {
+  background-color: var(--bg-primary);
+  border: 1px solid var(--bg-tertiary);
+  border-radius: var(--border-radius-md);
+  padding: 0.75rem 0.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  text-align: center;
+  transition: transform var(--transition-fast), border-color var(--transition-fast);
+}
+
+.score-card.active-turn {
+  border-color: currentColor;
+  box-shadow: 0 0 12px currentColor;
+}
+
+.score-card.score-x {
+  color: var(--color-x);
+}
+
+.score-card.score-draws {
+  color: var(--text-secondary);
+}
+
+.score-card.score-o {
+  color: var(--color-o);
+}
+
+.player-tag {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.mark-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.25rem;
+  height: 1.25rem;
+  font-size: 0.8rem;
+  font-weight: var(--font-weight-bold);
+  border-radius: 4px;
+}
+
+.mark-badge.mark-x {
+  background-color: var(--color-x-glow);
+  color: var(--color-x);
+}
+
+.mark-badge.mark-o {
+  background-color: var(--color-o-glow);
+  color: var(--color-o);
+}
+
+.mark-badge.mark-draw {
+  background-color: var(--bg-tertiary);
+  color: var(--text-secondary);
+}
+
+.player-label {
+  font-size: 0.8rem;
+  font-weight: var(--font-weight-medium);
+  color: var(--text-secondary);
+}
+
+.score-value {
+  font-size: 1.5rem;
+  font-weight: var(--font-weight-bold);
+  color: var(--text-primary);
+  line-height: 1;
+}
+
+/* --------------------------------------------------------------------------
+   6. Turn & Status Banner
+   -------------------------------------------------------------------------- */
+.status-section {
+  width: 100%;
+}
+
+.status-banner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1rem;
+  border-radius: var(--border-radius-md);
+  font-weight: var(--font-weight-semibold);
+  font-size: 1rem;
+  text-align: center;
+  background-color: var(--bg-primary);
+  border: 1px solid var(--bg-tertiary);
+  transition: all var(--transition-normal);
+}
+
+.status-icon {
+  font-size: 0.875rem;
+  display: inline-block;
+  transition: transform var(--transition-fast);
+}
+
+/* Dynamic Turn & Outcome States */
+.status-banner.turn-x {
+  border-color: var(--color-x);
+  color: var(--color-x);
+  background-color: rgba(56, 189, 248, 0.08);
+}
+
+.status-banner.turn-o {
+  border-color: var(--color-o);
+  color: var(--color-o);
+  background-color: rgba(251, 113, 133, 0.08);
+}
+
+.status-banner.winner-banner {
+  border-color: var(--color-win);
+  color: var(--color-win);
+  background-color: var(--color-win-glow);
+  animation: pulse-winner 1.5s infinite alternate ease-in-out;
+}
+
+.status-banner.draw-banner {
+  border-color: var(--color-draw);
+  color: var(--color-draw);
+  background-color: var(--color-draw-glow);
+}
+
+.status-banner.ai-thinking {
+  border-color: var(--text-muted);
+  color: var(--text-secondary);
+  background-color: rgba(148, 163, 184, 0.08);
+}
+
+.status-banner.ai-thinking .status-icon {
+  animation: spin 1s linear infinite;
+}
+
+/* --------------------------------------------------------------------------
+   7. 3x3 Game Board Grid & Cells
+   -------------------------------------------------------------------------- */
+.board-section {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.game-board {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  gap: 0.65rem;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  max-width: 380px;
+  background-color: var(--bg-primary);
+  padding: 0.65rem;
+  border-radius: var(--border-radius-lg);
+  border: 1px solid var(--bg-tertiary);
+}
+
+.cell {
+  position: relative;
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--bg-tertiary);
+  border-radius: var(--border-radius-md);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: clamp(2.5rem, 9vw, 3.5rem);
+  font-weight: var(--font-weight-bold);
+  color: var(--text-primary);
+  user-select: none;
+  padding: 0;
+  transition: background-color var(--transition-fast), 
+              border-color var(--transition-fast), 
+              transform var(--transition-fast),
+              box-shadow var(--transition-fast);
+}
+
+.cell:hover:not(:disabled):not(.filled) {
+  background-color: var(--bg-tertiary);
+  transform: translateY(-2px);
+  border-color: var(--text-muted);
+}
+
+.cell:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 2px;
+  z-index: 2;
+}
+
+.cell.filled {
+  cursor: not-allowed;
+}
+
+.cell:disabled {
+  cursor: not-allowed;
+}
+
+/* Player Marked Cell Classes */
+.cell.cell-x {
+  color: var(--color-x);
+  text-shadow: 0 0 15px var(--color-x-glow);
+  animation: mark-appear 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.cell.cell-o {
+  color: var(--color-o);
+  text-shadow: 0 0 15px var(--color-o-glow);
+  animation: mark-appear 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* Winning Cells Highlight */
+.cell.winning-cell {
+  background-color: rgba(251, 191, 36, 0.15);
+  border-color: var(--color-win);
+  box-shadow: 0 0 16px var(--color-win-glow);
+  animation: pulse-cell 1.2s infinite alternate ease-in-out;
+}
+
+.cell.winning-cell.cell-x {
+  color: var(--color-win);
+  text-shadow: 0 0 20px rgba(251, 191, 36, 0.8);
+}
+
+.cell.winning-cell.cell-o {
+  color: var(--color-win);
+  text-shadow: 0 0 20px rgba(251, 191, 36, 0.8);
+}
+
+/* --------------------------------------------------------------------------
+   8. Action Control Buttons
+   -------------------------------------------------------------------------- */
+.actions-section {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 0.75rem;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1rem;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: var(--font-weight-semibold);
+  border-radius: var(--border-radius-md);
+  border: none;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  box-shadow: var(--shadow-sm);
+}
+
+.btn:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+}
+
+.btn-icon {
+  font-size: 1.1rem;
+  line-height: 1;
+}
+
+.btn-primary {
+  background-color: var(--color-primary);
+  color: #ffffff;
+}
+
+.btn-primary:hover {
+  background-color: var(--color-primary-hover);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+.btn-secondary {
+  background-color: var(--bg-tertiary);
+  color: var(--text-primary);
+  border: 1px solid var(--bg-hover);
+}
+
+.btn-secondary:hover {
+  background-color: var(--color-danger);
+  border-color: var(--color-danger);
+  color: #ffffff;
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
+}
+
+.btn-secondary:active {
+  transform: translateY(0);
+}
+
+/* --------------------------------------------------------------------------
+   9. Footer
+   -------------------------------------------------------------------------- */
+.app-footer {
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+/* --------------------------------------------------------------------------
+   10. Keyframe Animations
+   -------------------------------------------------------------------------- */
+@keyframes mark-appear {
+  0% {
+    transform: scale(0.3);
+    opacity: 0;
+  }
+  70% {
+    transform: scale(1.1);
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes pulse-winner {
+  0% {
+    box-shadow: 0 0 8px rgba(251, 191, 36, 0.2);
+  }
+  100% {
+    box-shadow: 0 0 20px rgba(251, 191, 36, 0.6);
+  }
+}
+
+@keyframes pulse-cell {
+  0% {
+    transform: scale(1);
+    box-shadow: 0 0 8px rgba(251, 191, 36, 0.3);
+  }
+  100% {
+    transform: scale(1.03);
+    box-shadow: 0 0 22px rgba(251, 191, 36, 0.7);
+  }
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   11. Responsive Design & Media Queries
+   -------------------------------------------------------------------------- */
+@media (max-width: 480px) {
+  body {
+    padding: 1rem 0.5rem;
+  }
+
+  .game-container {
+    padding: 1.1rem;
+    gap: 1rem;
+  }
+
+  .app-title {
+    font-size: 1.85rem;
+  }
+
+  .score-card {
+    padding: 0.6rem 0.35rem;
+  }
+
+  .score-value {
+    font-size: 1.25rem;
+  }
+
+  .player-label {
+    font-size: 0.72rem;
+  }
+
+  .actions-section {
+    grid-template-columns: 1fr;
+  }
+
+  .btn {
+    padding: 0.7rem;
+    font-size: 0.9rem;
+  }
+}
+
+/* Accessibility Reduced Motion Support */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

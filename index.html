@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Interactive Tic-Tac-Toe Web Application with Player vs Player and Unbeatable AI (Minimax Algorithm). Built with HTML5, CSS3, and Vanilla JavaScript.">
+  <title>Tic-Tac-Toe | Modern Web Application</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-wrapper">
+    <!-- Header Section -->
+    <header class="app-header">
+      <h1 class="app-title">Tic-Tac-Toe</h1>
+      <p class="app-subtitle">Classic Strategy &bull; Unbeatable AI</p>
+    </header>
+
+    <!-- Main Game Container -->
+    <main class="game-container">
+      
+      <!-- Mode Selection -->
+      <section class="mode-section" aria-label="Game Mode Selection">
+        <div class="mode-toggle" role="radiogroup" aria-label="Select Game Mode">
+          <button 
+            type="button" 
+            id="mode-pvai" 
+            class="mode-btn active" 
+            role="radio" 
+            aria-checked="true" 
+            data-mode="pvai">
+            <span class="mode-icon" aria-hidden="true">&#x1F916;</span>
+            <span>Player vs AI</span>
+          </button>
+          <button 
+            type="button" 
+            id="mode-pvp" 
+            class="mode-btn" 
+            role="radio" 
+            aria-checked="false" 
+            data-mode="pvp">
+            <span class="mode-icon" aria-hidden="true">&#x1F465;</span>
+            <span>Player vs Player</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Scoreboard Section -->
+      <section class="scoreboard-section" aria-label="Game Scoreboard">
+        <div class="score-card score-x" id="score-card-x">
+          <div class="player-tag">
+            <span class="mark-badge mark-x" aria-hidden="true">X</span>
+            <span class="player-label" id="player-x-label">Player (X)</span>
+          </div>
+          <span class="score-value" id="score-x" aria-label="Player X score: 0">0</span>
+        </div>
+
+        <div class="score-card score-draws" id="score-card-draws">
+          <div class="player-tag">
+            <span class="mark-badge mark-draw" aria-hidden="true">&minus;</span>
+            <span class="player-label">Draws</span>
+          </div>
+          <span class="score-value" id="score-draws" aria-label="Draws count: 0">0</span>
+        </div>
+
+        <div class="score-card score-o" id="score-card-o">
+          <div class="player-tag">
+            <span class="mark-badge mark-o" aria-hidden="true">O</span>
+            <span class="player-label" id="player-o-label">AI (O)</span>
+          </div>
+          <span class="score-value" id="score-o" aria-label="Player O score: 0">0</span>
+        </div>
+      </section>
+
+      <!-- Turn & Game Status Banner -->
+      <section class="status-section" aria-label="Game Status">
+        <div 
+          id="status-banner" 
+          class="status-banner turn-x" 
+          role="status" 
+          aria-live="polite">
+          <span class="status-icon" id="status-icon" aria-hidden="true">&#x25B6;</span>
+          <span class="status-text" id="status-text">Player X's Turn</span>
+        </div>
+      </section>
+
+      <!-- 3x3 Game Board -->
+      <section class="board-section" aria-label="Tic-Tac-Toe Board">
+        <div class="game-board" id="game-board" role="grid" aria-label="Tic Tac Toe 3 by 3 Grid">
+          <button type="button" class="cell" data-index="0" role="gridcell" aria-label="Row 1, Column 1, empty"></button>
+          <button type="button" class="cell" data-index="1" role="gridcell" aria-label="Row 1, Column 2, empty"></button>
+          <button type="button" class="cell" data-index="2" role="gridcell" aria-label="Row 1, Column 3, empty"></button>
+          <button type="button" class="cell" data-index="3" role="gridcell" aria-label="Row 2, Column 1, empty"></button>
+          <button type="button" class="cell" data-index="4" role="gridcell" aria-label="Row 2, Column 2, empty"></button>
+          <button type="button" class="cell" data-index="5" role="gridcell" aria-label="Row 2, Column 3, empty"></button>
+          <button type="button" class="cell" data-index="6" role="gridcell" aria-label="Row 3, Column 1, empty"></button>
+          <button type="button" class="cell" data-index="7" role="gridcell" aria-label="Row 3, Column 2, empty"></button>
+          <button type="button" class="cell" data-index="8" role="gridcell" aria-label="Row 3, Column 3, empty"></button>
+        </div>
+      </section>
+
+      <!-- Control Buttons -->
+      <section class="actions-section" aria-label="Game Controls">
+        <button type="button" id="restart-btn" class="btn btn-primary" aria-label="Restart current round">
+          <span class="btn-icon" aria-hidden="true">&#x21BB;</span>
+          <span>Restart Game</span>
+        </button>
+        <button type="button" id="reset-score-btn" class="btn btn-secondary" aria-label="Reset all scores to zero">
+          <span class="btn-icon" aria-hidden="true">&#x1F5D1;</span>
+          <span>Reset Score</span>
+        </button>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+      <p>Internship Task 3 &bull; Frontend Web Development Project</p>
+    </footer>
+  </div>
+
+  <!-- JavaScript Application Entry Point -->
+  <script src="script.js" defer></script>
+</body>
+</html>
